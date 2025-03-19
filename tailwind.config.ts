@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -61,7 +62,30 @@ export default {
 					'accent-foreground': 'hsl(var(--sidebar-accent-foreground))',
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
-				}
+				},
+        coral: "#FF7D5C",
+        softPeach: "#FFDFD3",
+        peach: {
+          50: "#FFF2ED",
+          100: "#FFE6DB",
+          200: "#FFCDB8",
+          300: "#FFB495",
+          400: "#FF9B72",
+          500: "#FF7D5C", // Coral 
+          600: "#F46642",
+          700: "#E05029",
+          800: "#C33D1B",
+          900: "#A72E10",
+        },
+        passportOrange: {
+          400: "#FF9C6B",
+          500: "#FF7D5C",
+          600: "#FF5F3A"
+        },
+        night: {
+          800: "#222532",
+          900: "#1A1F2C"
+        }
 			},
 			borderRadius: {
 				lg: 'var(--radius)',
@@ -84,12 +108,57 @@ export default {
 					to: {
 						height: '0'
 					}
-				}
+				},
+        fadeIn: {
+          '0%': { opacity: '0' },
+          '100%': { opacity: '1' }
+        },
+        fadeInUp: {
+          '0%': { opacity: '0', transform: 'translateY(20px)' },
+          '100%': { opacity: '1', transform: 'translateY(0)' }
+        },
+        slideInRight: {
+          '0%': { transform: 'translateX(-100%)', opacity: '0' },
+          '100%': { transform: 'translateX(0)', opacity: '1' }
+        },
+        pulse: {
+          '0%, 100%': { opacity: '1' },
+          '50%': { opacity: '0.5' }
+        },
+        float: {
+          '0%, 100%': { transform: 'translateY(0)' },
+          '50%': { transform: 'translateY(-10px)' }
+        },
+        shimmer: {
+          '0%': { backgroundPosition: '-1000px 0' },
+          '100%': { backgroundPosition: '1000px 0' }
+        }
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
-				'accordion-up': 'accordion-up 0.2s ease-out'
-			}
+				'accordion-up': 'accordion-up 0.2s ease-out',
+        'fade-in': 'fadeIn 0.5s ease-in-out forwards',
+        'fade-in-up': 'fadeInUp 0.6s ease-out forwards',
+        'slide-in-right': 'slideInRight 0.5s ease-out forwards',
+        'pulse-slow': 'pulse 3s infinite ease-in-out',
+        'float': 'float 6s infinite ease-in-out',
+        'shimmer': 'shimmer 2s infinite linear'
+			},
+      boxShadow: {
+        'soft': '0 10px 25px -3px rgba(0, 0, 0, 0.05)',
+        'card': '0 2px 20px rgba(0, 0, 0, 0.08)',
+        'button': '0 4px 14px rgba(255, 125, 92, 0.4)',
+        'glow': '0 0 15px rgba(255, 125, 92, 0.5)',
+      },
+      backgroundImage: {
+        'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
+        'gradient-peach': 'linear-gradient(135deg, #FFDFD3 0%, #FFB495 100%)',
+        'gradient-passport': 'linear-gradient(135deg, #FF7D5C 0%, #FF5F3A 100%)',
+        'shimmer': 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)',
+      },
+      backdropFilter: {
+        'blur-strong': 'blur(16px)',
+      },
 		}
 	},
 	plugins: [require("tailwindcss-animate")],

@@ -1,0 +1,94 @@
+
+import { useState } from "react";
+import { toast } from "sonner";
+import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
+import { Button } from "@/components/ui/button";
+import { UserContext } from "@/App";
+import { useContext } from "react";
+
+interface ConnectWalletProps {
+  buttonText?: string;
+  className?: string;
+  variant?: "default" | "secondary";
+}
+
+const ConnectWallet = ({ 
+  buttonText = "Connect Wallet", 
+  className = "",
+  variant = "default" 
+}: ConnectWalletProps) => {
+  const [isDialogOpen, setIsDialogOpen] = useState(false);
+  const { userData, setUserData } = useContext(UserContext);
+
+  const handleConnectWallet = () => {
+    // Simulate wallet connection
+    setTimeout(() => {
+      const walletAddress = "0x" + Math.random().toString(16).slice(2, 10).toUpperCase() + "..." + Math.random().toString(16).slice(2, 6).toUpperCase();
+      
+      toast.success("Wallet connected successfully", {
+        description: `Connected to ${walletAddress}`
+      });
+      
+      setUserData(prev => ({
+        ...prev,
+        walletConnected: true,
+        did: prev.did || generateRandomDID()
+      }));
+      
+      setIsDialogOpen(false);
+    }, 1500);
+  };
+
+  const generateRandomDID = () => {
+    return `did:ethr:0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
+  };
+
+  return (
+    <>
+      <button 
+        onClick={() => setIsDialogOpen(true)}
+        className={`${variant === "default" ? "btn-primary" : "btn-secondary"} ${className}`}
+      >
+        {buttonText}
+      </button>
+
+      <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
+        <DialogContent className="sm:max-w-md glass-card animate-fade-in-up">
+          <DialogHeader>
+            <DialogTitle className="text-2xl font-semibold text-center mb-2">Sign in</DialogTitle>
+          </DialogHeader>
+          <div className="flex flex-col items-center gap-6 py-4">
+            <p className="text-center text-muted-foreground">
+              If you want to use some of the advanced features of the Digital Passport, you need to sign in.
+            </p>
+            
+            <button 
+              onClick={handleConnectWallet}
+              className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
+            >
+              <svg width="20" height="20" viewBox="0 0 784 784" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M392 784C608.3 784 784 608.3 784 392C784 175.7 608.3 0 392 0C175.7 0 0 175.7 0 392C0 608.3 175.7 784 392 784Z" fill="white"/>
+                <path d="M392 156.8L558.5 313.7L392 234.2L392 156.8Z" fill="white" fillOpacity="0.602"/>
+                <path d="M392 234.2L558.5 313.7L392 417.6L392 234.2Z" fill="white"/>
+                <path d="M225.5 313.7L392 156.8L392 234.2L225.5 313.7Z" fill="white" fillOpacity="0.602"/>
+                <path d="M225.5 313.7L392 234.2L392 417.6L225.5 313.7Z" fill="white"/>
+                <path d="M392 453.9L558.5 350L392 627.2L392 453.9Z" fill="white"/>
+                <path d="M392 627.2L392 453.9L225.5 350L392 627.2Z" fill="white"/>
+              </svg>
+              Sign-In with Ethereum
+            </button>
+            
+            <button
+              onClick={() => setIsDialogOpen(false)} 
+              className="text-sm text-night-800/70 hover:text-night-800 transition-colors"
+            >
+              Cancel
+            </button>
+          </div>
+        </DialogContent>
+      </Dialog>
+    </>
+  );
+};
+
+export default ConnectWallet;
