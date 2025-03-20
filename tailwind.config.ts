@@ -1,3 +1,4 @@
+
 import type { Config } from "tailwindcss";
 
 export default {
@@ -64,6 +65,18 @@ export default {
 				},
         coral: "#8B5CF6",
         softPeach: "#F7F2FF",
+        peach: {
+          50: "#FFEEE7",
+          100: "#FFDECE",
+          200: "#FDC8A7",
+          300: "#FBB080",
+          400: "#F9985A",
+          500: "#F88033",
+          600: "#D6682B",
+          700: "#B55022",
+          800: "#93381A",
+          900: "#722012",
+        },
         purple: {
           50: "#F7F2FF",
           100: "#E9E0FF",
@@ -147,17 +160,21 @@ export default {
         'soft': '0 10px 25px -3px rgba(0, 0, 0, 0.05)',
         'card': '0 2px 20px rgba(0, 0, 0, 0.08)',
         'card-purple': '0 2px 20px rgba(139, 92, 246, 0.25)',
+        'card-peach': '0 2px 20px rgba(248, 128, 51, 0.25)',
         'card-white': '0 2px 20px rgba(139, 92, 246, 0.15)',
         'button': '0 4px 14px rgba(139, 92, 246, 0.4)',
+        'button-peach': '0 4px 14px rgba(248, 128, 51, 0.4)',
         'button-purple': '0 4px 14px rgba(139, 92, 246, 0.4)',
         'glow': '0 0 15px rgba(139, 92, 246, 0.5)',
+        'glow-peach': '0 0 15px rgba(248, 128, 51, 0.5)',
         'glow-purple': '0 0 15px rgba(139, 92, 246, 0.5)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-peach': 'linear-gradient(135deg, #F7F2FF 0%, #B794F4 100%)',
+        'gradient-peach': 'linear-gradient(135deg, #FFEEE7 0%, #F9985A 100%)',
         'gradient-passport': 'linear-gradient(135deg, #9B87F5 0%, #7E69AB 100%)',
         'gradient-passport-purple': 'linear-gradient(135deg, #9B87F5 0%, #8B5CF6 100%)',
+        'gradient-passport-peach': 'linear-gradient(135deg, #FBB080 0%, #F88033 100%)',
         'shimmer': 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)',
       },
       backdropFilter: {
