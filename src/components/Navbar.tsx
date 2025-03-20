@@ -12,7 +12,7 @@ const Navbar = () => {
     <nav className="fixed top-0 right-0 left-0 z-50 bg-black/5 backdrop-blur-md border-b border-white/10 py-3 px-4">
       <div className="max-w-7xl mx-auto flex items-center justify-between">
         <Link to="/" className="font-bold text-xl text-purple-700">
-          Digital Passport
+          Open Republic
         </Link>
         
         <div className="flex items-center gap-3">
