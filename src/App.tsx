@@ -38,7 +38,7 @@ export const UserContext = React.createContext<{
     did: null,
     walletConnected: false,
   },
-  setUserData: () => {},
+  setUserData: () => { },
 });
 
 const queryClient = new QueryClient();
