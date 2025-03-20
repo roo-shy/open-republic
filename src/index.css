@@ -93,12 +93,12 @@
   }
 
   body {
-    @apply bg-purple-50 text-foreground font-sans antialiased;
+    @apply bg-night-900 text-foreground font-sans antialiased;
     font-family: 'Inter', sans-serif;
   }
 
   .glass-card {
-    @apply bg-white/80 backdrop-blur-lg border border-white/20 shadow-soft;
+    @apply bg-night-800/80 backdrop-blur-lg border border-white/10 shadow-soft text-white;
   }
   
   .passport-card {
@@ -116,16 +116,16 @@
   }
   
   ::-webkit-scrollbar-track {
-    background: theme('colors.purple.50');
+    background: theme('colors.night.900');
   }
   
   ::-webkit-scrollbar-thumb {
-    background: theme('colors.purple.200');
+    background: theme('colors.purple.700');
     border-radius: 4px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.purple.300');
+    background: theme('colors.purple.600');
   }
 
   /* Smooth page transitions */
@@ -161,16 +161,16 @@
   }
 
   .btn-secondary {
-    @apply bg-white text-night-800 font-medium rounded-full px-6 py-3 
-           shadow-soft transition-all duration-300
-           hover:bg-purple-50 hover:shadow-card
-           active:bg-purple-100 active:translate-y-[1px]
+    @apply bg-night-800 text-white font-medium rounded-full px-6 py-3 
+           shadow-soft border border-purple-700/30 transition-all duration-300
+           hover:bg-night-800/80 hover:shadow-card hover:border-purple-700/50
+           active:bg-night-900 active:translate-y-[1px]
            disabled:opacity-70 disabled:pointer-events-none;
   }
 
   .input-field {
-    @apply bg-white border border-purple-200 rounded-lg px-4 py-3
-           focus:ring-2 focus:ring-purple-300 focus:border-transparent
+    @apply bg-night-800 border border-purple-700/30 rounded-lg px-4 py-3 text-white
+           focus:ring-2 focus:ring-purple-600 focus:border-transparent
            transition-all duration-200 outline-none;
   }
 
