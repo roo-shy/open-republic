@@ -9,6 +9,7 @@ import Index from "./pages/Index";
 import KYCForm from "./pages/KYCForm";
 import Passport from "./pages/Passport";
 import NotFound from "./pages/NotFound";
+import Navbar from "./components/Navbar";
 
 // Create context for user data
 import React from "react";
@@ -21,6 +22,7 @@ export interface UserData {
   photo: string | null;
   did: string | null;
   walletConnected: boolean;
+  walletAddress?: string;
 }
 
 export const UserContext = React.createContext<{
@@ -59,12 +61,15 @@ const App = () => {
           <Toaster />
           <Sonner />
           <BrowserRouter>
-            <Routes>
-              <Route path="/" element={<Index />} />
-              <Route path="/kyc" element={<KYCForm />} />
-              <Route path="/passport" element={<Passport />} />
-              <Route path="*" element={<NotFound />} />
-            </Routes>
+            <Navbar />
+            <div className="pt-16"> {/* Add padding to account for fixed navbar */}
+              <Routes>
+                <Route path="/" element={<Index />} />
+                <Route path="/kyc" element={<KYCForm />} />
+                <Route path="/passport" element={<Passport />} />
+                <Route path="*" element={<NotFound />} />
+              </Routes>
+            </div>
           </BrowserRouter>
         </UserContext.Provider>
       </TooltipProvider>
