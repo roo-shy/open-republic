@@ -17,10 +17,10 @@ declare global {
   }
 }
 
-const ConnectWallet = ({ 
-  buttonText = "Connect Wallet", 
+const ConnectWallet = ({
+  buttonText = "Connect Wallet",
   className = "",
-  variant = "default" 
+  variant = "default"
 }: ConnectWalletProps) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { userData, setUserData } = useContext(UserContext);
@@ -43,25 +43,25 @@ const ConnectWallet = ({
 
     try {
       // This will trigger the MetaMask popup
-      const accounts = await window.ethereum.request({ 
-        method: 'eth_requestAccounts' 
+      const accounts = await window.ethereum.request({
+        method: 'eth_requestAccounts'
       });
-      
+
       if (accounts.length > 0) {
         const walletAddress = accounts[0];
         const displayAddress = `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`;
-        
+
         toast.success("Wallet connected successfully", {
           description: `Connected to ${displayAddress}`
         });
-        
+
         setUserData(prev => ({
           ...prev,
           walletConnected: true,
           did: prev.did || generateRandomDID(),
           walletAddress
         }));
-        
+
         setIsDialogOpen(false);
       }
     } catch (error) {
@@ -72,13 +72,27 @@ const ConnectWallet = ({
     }
   };
 
-  const generateRandomDID = () => {
+  function generateRandomDID() {
     return `did:ethr:0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
+  }
+
+  const handleDisconnectWallet = () => {
+    setUserData(prev => ({
+      ...prev,
+      walletConnected: false,
+      did: null,
+      walletAddress: null
+    }));
+    toast.success("Wallet disconnected successfully");
   };
+
+  function generateRandomDID() {
+    return `did:ethr:0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
+  }
 
   return (
     <>
-      <button 
+      <button
         onClick={() => setIsDialogOpen(true)}
         className={`${variant === "default" ? "btn-primary" : "btn-secondary"} ${className}`}
       >
@@ -94,31 +108,31 @@ const ConnectWallet = ({
             <p className="text-center text-muted-foreground">
               If you want to use some of the advanced features of the Digital Passport, you need to sign in.
             </p>
-            
-            <button 
+
+            <button
               onClick={handleConnectWallet}
               className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
             >
               <svg width="20" height="20" viewBox="0 0 784 784" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M392 784C608.3 784 784 608.3 784 392C784 175.7 608.3 0 392 0C175.7 0 0 175.7 0 392C0 608.3 175.7 784 392 784Z" fill="white"/>
-                <path d="M392 156.8L558.5 313.7L392 234.2L392 156.8Z" fill="white" fillOpacity="0.602"/>
-                <path d="M392 234.2L558.5 313.7L392 417.6L392 234.2Z" fill="white"/>
-                <path d="M225.5 313.7L392 156.8L392 234.2L225.5 313.7Z" fill="white" fillOpacity="0.602"/>
-                <path d="M225.5 313.7L392 234.2L392 417.6L225.5 313.7Z" fill="white"/>
-                <path d="M392 453.9L558.5 350L392 627.2L392 453.9Z" fill="white"/>
-                <path d="M392 627.2L392 453.9L225.5 350L392 627.2Z" fill="white"/>
+                <path d="M392 784C608.3 784 784 608.3 784 392C784 175.7 608.3 0 392 0C175.7 0 0 175.7 0 392C0 608.3 175.7 784 392 784Z" fill="white" />
+                <path d="M392 156.8L558.5 313.7L392 234.2L392 156.8Z" fill="white" fillOpacity="0.602" />
+                <path d="M392 234.2L558.5 313.7L392 417.6L392 234.2Z" fill="white" />
+                <path d="M225.5 313.7L392 156.8L392 234.2L225.5 313.7Z" fill="white" fillOpacity="0.602" />
+                <path d="M225.5 313.7L392 234.2L392 417.6L225.5 313.7Z" fill="white" />
+                <path d="M392 453.9L558.5 350L392 627.2L392 453.9Z" fill="white" />
+                <path d="M392 627.2L392 453.9L225.5 350L392 627.2Z" fill="white" />
               </svg>
               Sign-In with Ethereum
             </button>
-            
+
             {!hasMetaMask && (
               <div className="text-sm text-purple-800 bg-purple-50 p-3 rounded-lg">
                 <p className="font-medium">MetaMask not detected</p>
                 <p className="mt-1">
                   To connect your wallet, please install the{" "}
-                  <a 
-                    href="https://metamask.io/download/" 
-                    target="_blank" 
+                  <a
+                    href="https://metamask.io/download/"
+                    target="_blank"
                     rel="noopener noreferrer"
                     className="text-purple-600 underline hover:text-purple-800"
                   >
@@ -127,13 +141,22 @@ const ConnectWallet = ({
                 </p>
               </div>
             )}
-            
+
             <button
-              onClick={() => setIsDialogOpen(false)} 
+              onClick={() => setIsDialogOpen(false)}
               className="text-sm text-night-800/70 hover:text-night-800 transition-colors"
             >
               Cancel
             </button>
+
+            {userData.walletConnected && (
+              <button
+                onClick={handleDisconnectWallet}
+                className="btn-secondary w-full flex items-center justify-center gap-2 max-w-xs"
+              >
+                Disconnect Wallet
+              </button>
+            )}
           </div>
         </DialogContent>
       </Dialog>

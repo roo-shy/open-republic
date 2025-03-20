@@ -2,7 +2,6 @@
 import React, { useContext } from "react";
 import { UserContext } from "@/App";
 import { Button } from "@/components/ui/button";
-import ConnectWallet from "@/components/ConnectWallet";
 
 const FormActions = () => {
   const { userData } = useContext(UserContext);
