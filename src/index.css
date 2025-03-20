@@ -1,3 +1,4 @@
+
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
 @tailwind base;
@@ -101,7 +102,7 @@
   }
   
   .passport-card {
-    @apply bg-gradient-passport text-white rounded-xl p-4 shadow-card transition-all duration-300 hover:shadow-glow;
+    @apply bg-gradient-to-br from-purple-700 to-night-900 text-white rounded-xl p-4 shadow-card transition-all duration-300 hover:shadow-glow-purple;
   }
   
   .passport-card-purple {
@@ -115,16 +116,16 @@
   }
   
   ::-webkit-scrollbar-track {
-    background: theme('colors.peach.50');
+    background: theme('colors.purple.50');
   }
   
   ::-webkit-scrollbar-thumb {
-    background: theme('colors.peach.200');
+    background: theme('colors.purple.200');
     border-radius: 4px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.peach.300');
+    background: theme('colors.purple.300');
   }
 
   /* Smooth page transitions */
@@ -162,14 +163,14 @@
   .btn-secondary {
     @apply bg-white text-night-800 font-medium rounded-full px-6 py-3 
            shadow-soft transition-all duration-300
-           hover:bg-peach-50 hover:shadow-card
-           active:bg-peach-100 active:translate-y-[1px]
+           hover:bg-purple-50 hover:shadow-card
+           active:bg-purple-100 active:translate-y-[1px]
            disabled:opacity-70 disabled:pointer-events-none;
   }
 
   .input-field {
-    @apply bg-white border border-peach-200 rounded-lg px-4 py-3
-           focus:ring-2 focus:ring-peach-300 focus:border-transparent
+    @apply bg-white border border-purple-200 rounded-lg px-4 py-3
+           focus:ring-2 focus:ring-purple-300 focus:border-transparent
            transition-all duration-200 outline-none;
   }
 

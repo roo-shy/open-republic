@@ -62,25 +62,8 @@ export default {
 					border: 'hsl(var(--sidebar-border))',
 					ring: 'hsl(var(--sidebar-ring))'
 				},
-        coral: "#FF7D5C",
-        softPeach: "#FFDFD3",
-        peach: {
-          50: "#FFF2ED",
-          100: "#FFE6DB",
-          200: "#FFCDB8",
-          300: "#FFB495",
-          400: "#FF9B72",
-          500: "#FF7D5C", // Coral 
-          600: "#F46642",
-          700: "#E05029",
-          800: "#C33D1B",
-          900: "#A72E10",
-        },
-        passportOrange: {
-          400: "#FF9C6B",
-          500: "#FF7D5C",
-          600: "#FF5F3A"
-        },
+        coral: "#8B5CF6",
+        softPeach: "#F7F2FF",
         purple: {
           50: "#F7F2FF",
           100: "#E9E0FF",
@@ -92,6 +75,11 @@ export default {
           700: "#6E59A5",
           800: "#553C9A",
           900: "#44337A",
+        },
+        passportOrange: {
+          400: "#9B87F5",
+          500: "#8B5CF6",
+          600: "#7E69AB"
         },
         night: {
           800: "#222532",
@@ -159,15 +147,15 @@ export default {
         'soft': '0 10px 25px -3px rgba(0, 0, 0, 0.05)',
         'card': '0 2px 20px rgba(0, 0, 0, 0.08)',
         'card-purple': '0 2px 20px rgba(139, 92, 246, 0.25)',
-        'button': '0 4px 14px rgba(255, 125, 92, 0.4)',
+        'button': '0 4px 14px rgba(139, 92, 246, 0.4)',
         'button-purple': '0 4px 14px rgba(139, 92, 246, 0.4)',
-        'glow': '0 0 15px rgba(255, 125, 92, 0.5)',
+        'glow': '0 0 15px rgba(139, 92, 246, 0.5)',
         'glow-purple': '0 0 15px rgba(139, 92, 246, 0.5)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
-        'gradient-peach': 'linear-gradient(135deg, #FFDFD3 0%, #FFB495 100%)',
-        'gradient-passport': 'linear-gradient(135deg, #FF7D5C 0%, #FF5F3A 100%)',
+        'gradient-peach': 'linear-gradient(135deg, #F7F2FF 0%, #B794F4 100%)',
+        'gradient-passport': 'linear-gradient(135deg, #9B87F5 0%, #7E69AB 100%)',
         'gradient-passport-purple': 'linear-gradient(135deg, #9B87F5 0%, #8B5CF6 100%)',
         'shimmer': 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)',
       },
