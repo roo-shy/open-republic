@@ -23,7 +23,7 @@ const Navbar = () => {
             </div>
           ) : (
             <ConnectWallet 
-              buttonText="Connect" 
+              buttonText="Connect & Install Snap" 
               className="text-sm py-1.5 px-3" 
             />
           )}

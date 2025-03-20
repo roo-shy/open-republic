@@ -2,7 +2,6 @@
 import React, { useContext } from "react";
 import { UserContext } from "@/App";
 import { Button } from "@/components/ui/button";
-import ConnectWallet from "@/components/ConnectWallet";
 
 const FormActions = () => {
   const { userData } = useContext(UserContext);
@@ -17,14 +16,7 @@ const FormActions = () => {
         )}
       </div>
 
-      <div className="flex flex-col sm:flex-row gap-4">
-        {!userData.walletConnected && (
-          <ConnectWallet 
-            variant="secondary" 
-            buttonText="Connect & Install Snap" 
-          />
-        )}
-
+      <div>
         <Button
           type="submit"
           className="btn-primary min-w-32"
