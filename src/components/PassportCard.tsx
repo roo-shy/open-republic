@@ -30,7 +30,7 @@ const PassportCard = ({ className = "" }: PassportCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`passport-card max-w-md w-full mx-auto ${className}`}
+      className={`passport-card-purple max-w-md w-full mx-auto ${className}`}
     >
       <div className="flex items-start justify-between mb-4">
         <div>

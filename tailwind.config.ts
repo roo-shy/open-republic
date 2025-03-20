@@ -1,4 +1,3 @@
-
 import type { Config } from "tailwindcss";
 
 export default {
@@ -82,6 +81,18 @@ export default {
           500: "#FF7D5C",
           600: "#FF5F3A"
         },
+        purple: {
+          50: "#F7F2FF",
+          100: "#E9E0FF",
+          200: "#D6BCFA",
+          300: "#B794F4",
+          400: "#9B87F5",
+          500: "#8B5CF6",
+          600: "#7E69AB",
+          700: "#6E59A5",
+          800: "#553C9A",
+          900: "#44337A",
+        },
         night: {
           800: "#222532",
           900: "#1A1F2C"
@@ -147,13 +158,17 @@ export default {
       boxShadow: {
         'soft': '0 10px 25px -3px rgba(0, 0, 0, 0.05)',
         'card': '0 2px 20px rgba(0, 0, 0, 0.08)',
+        'card-purple': '0 2px 20px rgba(139, 92, 246, 0.25)',
         'button': '0 4px 14px rgba(255, 125, 92, 0.4)',
+        'button-purple': '0 4px 14px rgba(139, 92, 246, 0.4)',
         'glow': '0 0 15px rgba(255, 125, 92, 0.5)',
+        'glow-purple': '0 0 15px rgba(139, 92, 246, 0.5)',
       },
       backgroundImage: {
         'gradient-radial': 'radial-gradient(var(--tw-gradient-stops))',
         'gradient-peach': 'linear-gradient(135deg, #FFDFD3 0%, #FFB495 100%)',
         'gradient-passport': 'linear-gradient(135deg, #FF7D5C 0%, #FF5F3A 100%)',
+        'gradient-passport-purple': 'linear-gradient(135deg, #9B87F5 0%, #8B5CF6 100%)',
         'shimmer': 'linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.2) 50%, rgba(255,255,255,0) 100%)',
       },
       backdropFilter: {
