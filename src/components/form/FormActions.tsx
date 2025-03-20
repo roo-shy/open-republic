@@ -6,27 +6,27 @@ import ConnectWallet from "@/components/ConnectWallet";
 
 const FormActions = () => {
   const { userData } = useContext(UserContext);
-  
+
   return (
     <div className="flex flex-col sm:flex-row gap-4 justify-between items-center pt-4">
       <div>
-        {!userData.walletConnected && (
+        {/* {!userData.walletConnected && (
           <div className="text-sm text-gray-600">
             Connect wallet to enhance security (optional)
           </div>
-        )}
+        )} */}
       </div>
-      
+
       <div className="flex flex-col sm:flex-row gap-4">
-        {!userData.walletConnected && (
+        {/* {!userData.walletConnected && (
           <ConnectWallet 
             variant="secondary" 
             buttonText="Connect Wallet" 
           />
-        )}
-        
-        <Button 
-          type="submit" 
+        )} */}
+
+        <Button
+          type="submit"
           className="btn-primary min-w-32"
           variant="purple"
         >
