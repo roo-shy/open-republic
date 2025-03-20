@@ -128,12 +128,12 @@ const KYCForm = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-purple-900 font-medium">
-                      Full Name <span className="text-coral">*</span>
+                      Full Name <span className="text-purple-500">*</span>
                     </FormLabel>
                     <FormControl>
                       <Input placeholder="John Doe" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
-                    <FormMessage className="text-coral" />
+                    <FormMessage className="text-purple-500" />
                   </FormItem>
                 )}
               />
@@ -144,12 +144,12 @@ const KYCForm = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-purple-900 font-medium">
-                      Email Address <span className="text-coral">*</span>
+                      Email Address <span className="text-purple-500">*</span>
                     </FormLabel>
                     <FormControl>
                       <Input placeholder="you@example.com" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
-                    <FormMessage className="text-coral" />
+                    <FormMessage className="text-purple-500" />
                   </FormItem>
                 )}
               />
@@ -160,7 +160,7 @@ const KYCForm = () => {
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
                     <FormLabel className="text-purple-900 font-medium">
-                      Date of Birth <span className="text-coral">*</span>
+                      Date of Birth <span className="text-purple-500">*</span>
                     </FormLabel>
                     <Popover>
                       <PopoverTrigger asChild>
@@ -194,7 +194,7 @@ const KYCForm = () => {
                         />
                       </PopoverContent>
                     </Popover>
-                    <FormMessage className="text-coral" />
+                    <FormMessage className="text-purple-500" />
                   </FormItem>
                 )}
               />
@@ -205,12 +205,12 @@ const KYCForm = () => {
                 render={({ field }) => (
                   <FormItem>
                     <FormLabel className="text-purple-900 font-medium">
-                      Country <span className="text-coral">*</span>
+                      Country <span className="text-purple-500">*</span>
                     </FormLabel>
                     <FormControl>
                       <Input placeholder="United States" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
-                    <FormMessage className="text-coral" />
+                    <FormMessage className="text-purple-500" />
                   </FormItem>
                 )}
               />
@@ -222,7 +222,7 @@ const KYCForm = () => {
               render={({ field }) => (
                 <FormItem>
                   <FormLabel className="text-purple-900 font-medium">
-                    Passport Photo <span className="text-coral">*</span>
+                    Passport Photo <span className="text-purple-500">*</span>
                   </FormLabel>
                   <FormControl>
                     <ImageUpload 
@@ -230,7 +230,7 @@ const KYCForm = () => {
                       className="mt-2" 
                     />
                   </FormControl>
-                  <FormMessage className="text-coral" />
+                  <FormMessage className="text-purple-500" />
                 </FormItem>
               )}
             />
