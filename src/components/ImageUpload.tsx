@@ -71,12 +71,12 @@ const ImageUpload = ({ onImageUploaded, className = "" }: ImageUploadProps) => {
         {!previewUrl ? (
           <div 
             className={`border-2 border-dashed rounded-lg p-6 flex flex-col items-center justify-center h-64 transition-all
-              ${isDragging ? 'border-peach-500 bg-peach-50' : 'border-peach-200'}`}
+              ${isDragging ? 'border-purple-500 bg-purple-50' : 'border-purple-200'}`}
             onDragOver={handleDragOver}
             onDragLeave={handleDragLeave}
             onDrop={handleDrop}
           >
-            <div className="text-peach-500 mb-4">
+            <div className="text-purple-500 mb-4">
               <UploadIcon size={36} />
             </div>
             <p className="text-center font-medium mb-2">Upload a passport-style photo</p>

@@ -19,21 +19,21 @@
     --primary: 265 89% 78%;
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 20 95% 59%;
-    --secondary-foreground: 20 30% 10%;
+    --secondary: 265 89% 70%;
+    --secondary-foreground: 265 30% 10%;
 
-    --muted: 20 30% 92%;
-    --muted-foreground: 20 30% 46.1%;
+    --muted: 265 30% 92%;
+    --muted-foreground: 265 30% 46.1%;
 
-    --accent: 20 95% 95%;
-    --accent-foreground: 20 30% 10%;
+    --accent: 265 95% 95%;
+    --accent-foreground: 265 30% 10%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 240 10% 3.9%;
 
-    --border: 20 30% 90%;
-    --input: 20 30% 90%;
-    --ring: 20 95% 59%;
+    --border: 265 30% 90%;
+    --input: 265 30% 90%;
+    --ring: 265 95% 59%;
 
     --radius: 1rem;
 
@@ -60,7 +60,7 @@
     --primary: 265 89% 78%;
     --primary-foreground: 240 5.9% 10%;
 
-    --secondary: 20 95% 59%;
+    --secondary: 265 95% 59%;
     --secondary-foreground: 0 0% 98%;
 
     --muted: 240 3.7% 15.9%;
@@ -102,19 +102,19 @@
   }
   
   .passport-card {
-    @apply bg-gradient-to-br from-peach-400 to-night-900 text-white rounded-xl p-4 shadow-card transition-all duration-300 hover:shadow-glow-peach;
+    @apply bg-gradient-to-br from-purple-400 to-night-900 text-white rounded-xl p-4 shadow-card transition-all duration-300 hover:shadow-glow-purple;
   }
   
   .passport-card-purple {
     @apply bg-gradient-passport-purple text-white rounded-xl p-4 shadow-card-purple transition-all duration-300 hover:shadow-glow-purple;
   }
   
-  .passport-card-peach {
-    @apply bg-gradient-passport-peach text-white rounded-xl p-4 shadow-card-peach transition-all duration-300 hover:shadow-glow-peach;
+  .passport-card-purple {
+    @apply bg-gradient-passport-purple text-white rounded-xl p-4 shadow-card-purple transition-all duration-300 hover:shadow-glow-purple;
   }
   
   .passport-card-white {
-    @apply bg-gradient-to-br from-white to-peach-50 text-peach-800 rounded-xl p-4 shadow-card-white border border-peach-100 transition-all duration-300 hover:shadow-glow-peach;
+    @apply bg-gradient-to-br from-white to-purple-50 text-purple-800 rounded-xl p-4 shadow-card-white border border-purple-100 transition-all duration-300 hover:shadow-glow-purple;
   }
 
   /* Custom scrollbar */
@@ -128,12 +128,12 @@
   }
   
   ::-webkit-scrollbar-thumb {
-    background: theme('colors.peach.500');
+    background: theme('colors.purple.500');
     border-radius: 4px;
   }
   
   ::-webkit-scrollbar-thumb:hover {
-    background: theme('colors.peach.400');
+    background: theme('colors.purple.400');
   }
 
   /* Smooth page transitions */
@@ -161,24 +161,24 @@
 
   /* Button styles */
   .btn-primary {
-    @apply bg-gradient-passport-peach text-white font-medium rounded-full px-6 py-3 
-           shadow-button-peach transition-all duration-300 
-           hover:shadow-glow-peach hover:translate-y-[-2px] 
+    @apply bg-gradient-passport-purple text-white font-medium rounded-full px-6 py-3 
+           shadow-button-purple transition-all duration-300 
+           hover:shadow-glow-purple hover:translate-y-[-2px] 
            active:translate-y-[0px] active:shadow-none
            disabled:opacity-70 disabled:pointer-events-none;
   }
 
   .btn-secondary {
     @apply bg-night-800 text-white font-medium rounded-full px-6 py-3 
-           shadow-soft border border-peach-500/30 transition-all duration-300
-           hover:bg-night-800/80 hover:shadow-card hover:border-peach-500/50
+           shadow-soft border border-purple-500/30 transition-all duration-300
+           hover:bg-night-800/80 hover:shadow-card hover:border-purple-500/50
            active:bg-night-900 active:translate-y-[1px]
            disabled:opacity-70 disabled:pointer-events-none;
   }
 
   .input-field {
-    @apply bg-night-800 border border-peach-500/30 rounded-lg px-4 py-3 text-white
-           focus:ring-2 focus:ring-peach-400 focus:border-transparent
+    @apply bg-night-800 border border-purple-500/30 rounded-lg px-4 py-3 text-white
+           focus:ring-2 focus:ring-purple-400 focus:border-transparent
            transition-all duration-200 outline-none placeholder:text-gray-400;
   }
 

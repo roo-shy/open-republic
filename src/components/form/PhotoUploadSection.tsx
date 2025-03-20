@@ -13,8 +13,8 @@ const PhotoUploadSection = ({ onImageUploaded }: { onImageUploaded: (imageDataUr
       name="photo"
       render={({ field }) => (
         <FormItem>
-          <FormLabel className="text-peach-900 font-medium">
-            Passport Photo <span className="text-peach-500">*</span>
+          <FormLabel className="text-purple-900 font-medium">
+            Passport Photo <span className="text-purple-500">*</span>
           </FormLabel>
           <FormControl>
             <ImageUpload 
@@ -22,7 +22,7 @@ const PhotoUploadSection = ({ onImageUploaded }: { onImageUploaded: (imageDataUr
               className="mt-2" 
             />
           </FormControl>
-          <FormMessage className="text-peach-500" />
+          <FormMessage className="text-purple-500" />
         </FormItem>
       )}
     />
