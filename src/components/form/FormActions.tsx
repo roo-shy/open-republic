@@ -28,7 +28,7 @@ const FormActions = () => {
         <Button 
           type="submit" 
           className="btn-primary min-w-32"
-          variant="peach"
+          variant="purple"
         >
           Submit
         </Button>
