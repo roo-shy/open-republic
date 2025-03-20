@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -116,10 +115,6 @@ const ConnectWallet = ({
               <DialogTitle className="text-2xl font-semibold text-center mb-2">Sign in</DialogTitle>
             </DialogHeader>
             <div className="flex flex-col items-center gap-6 py-4">
-              <p className="text-center text-muted-foreground">
-                If you want to use some of the advanced features of the Digital Passport, you need to sign in.
-              </p>
-
               <button
                 onClick={handleConnectWallet}
                 className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
@@ -201,10 +196,6 @@ const ConnectWallet = ({
             <DialogTitle className="text-2xl font-semibold text-center mb-2">Sign in</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col items-center gap-6 py-4">
-            <p className="text-center text-muted-foreground">
-              If you want to use some of the advanced features of the Digital Passport, you need to sign in.
-            </p>
-
             <button
               onClick={handleConnectWallet}
               className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
