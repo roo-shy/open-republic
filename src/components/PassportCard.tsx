@@ -30,7 +30,7 @@ const PassportCard = ({ className = "" }: PassportCardProps) => {
       initial={{ opacity: 0, y: 20 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.5, ease: "easeOut" }}
-      className={`passport-card-purple max-w-md w-full mx-auto ${className}`}
+      className={`passport-card-white max-w-md w-full mx-auto ${className}`}
     >
       <div className="flex items-start justify-between mb-4">
         <div>
@@ -51,9 +51,9 @@ const PassportCard = ({ className = "" }: PassportCardProps) => {
         </div>
         
         <div className="flex flex-col items-end">
-          <div className="w-6 h-6 rounded-full bg-white/25 flex items-center justify-center mb-4">
+          <div className="w-6 h-6 rounded-full bg-purple-500/25 flex items-center justify-center mb-4">
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-              <path d="M20 6L9 17L4 12" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+              <path d="M20 6L9 17L4 12" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
             </svg>
           </div>
           <div className="text-right mt-auto">
@@ -62,7 +62,7 @@ const PassportCard = ({ className = "" }: PassportCardProps) => {
               <div className="flex justify-end items-center mt-3">
                 <span className="mr-1">MORE </span>
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M9 18L15 12L9 6" stroke="white" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
+                  <path d="M9 18L15 12L9 6" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </div>
             </div>

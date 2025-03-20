@@ -147,6 +147,7 @@ export default {
         'soft': '0 10px 25px -3px rgba(0, 0, 0, 0.05)',
         'card': '0 2px 20px rgba(0, 0, 0, 0.08)',
         'card-purple': '0 2px 20px rgba(139, 92, 246, 0.25)',
+        'card-white': '0 2px 20px rgba(139, 92, 246, 0.15)',
         'button': '0 4px 14px rgba(139, 92, 246, 0.4)',
         'button-purple': '0 4px 14px rgba(139, 92, 246, 0.4)',
         'glow': '0 0 15px rgba(139, 92, 246, 0.5)',
