@@ -82,17 +82,17 @@ const KYCForm = () => {
   };
 
   return (
-    <div className="min-h-screen bg-night-900 py-12 px-4">
+    <div className="min-h-screen bg-white py-12 px-4">
       <motion.div
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="max-w-3xl mx-auto glass-card rounded-2xl p-8 shadow-card"
+        className="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-card border border-purple-100"
       >
         <div className="mb-6">
           <button 
             onClick={() => navigate("/")}
-            className="text-white hover:text-purple-300 transition-colors inline-flex items-center gap-1 text-sm"
+            className="text-purple-700 hover:text-purple-900 transition-colors inline-flex items-center gap-1 text-sm"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -104,7 +104,7 @@ const KYCForm = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl font-bold text-white"
+            className="text-3xl font-bold text-purple-900"
           >
             Apply for Global Passport
           </motion.h1>
@@ -113,7 +113,7 @@ const KYCForm = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="text-gray-300 mt-2"
+            className="text-gray-600 mt-2"
           >
             Fill out the form below and connect your wallet to create your digital passport.
           </motion.p>
@@ -127,11 +127,11 @@ const KYCForm = () => {
                 name="fullName"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white font-medium">
+                    <FormLabel className="text-purple-900 font-medium">
                       Full Name <span className="text-coral">*</span>
                     </FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" className="input-field text-white" {...field} />
+                      <Input placeholder="John Doe" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
                     <FormMessage className="text-coral" />
                   </FormItem>
@@ -143,11 +143,11 @@ const KYCForm = () => {
                 name="email"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white font-medium">
+                    <FormLabel className="text-purple-900 font-medium">
                       Email Address <span className="text-coral">*</span>
                     </FormLabel>
                     <FormControl>
-                      <Input placeholder="you@example.com" className="input-field text-white" {...field} />
+                      <Input placeholder="you@example.com" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
                     <FormMessage className="text-coral" />
                   </FormItem>
@@ -159,7 +159,7 @@ const KYCForm = () => {
                 name="dob"
                 render={({ field }) => (
                   <FormItem className="flex flex-col">
-                    <FormLabel className="text-white font-medium">
+                    <FormLabel className="text-purple-900 font-medium">
                       Date of Birth <span className="text-coral">*</span>
                     </FormLabel>
                     <Popover>
@@ -168,7 +168,7 @@ const KYCForm = () => {
                           <Button
                             variant={"outline"}
                             className={cn(
-                              "input-field pl-3 text-left font-normal flex justify-between text-white",
+                              "bg-white border-purple-200 pl-3 text-left font-normal flex justify-between text-purple-900",
                               !field.value && "text-gray-400"
                             )}
                           >
@@ -181,7 +181,7 @@ const KYCForm = () => {
                           </Button>
                         </FormControl>
                       </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 bg-night-800 border border-night-600" align="start">
+                      <PopoverContent className="w-auto p-0 bg-white border border-purple-100" align="start">
                         <Calendar
                           mode="single"
                           selected={field.value}
@@ -190,7 +190,7 @@ const KYCForm = () => {
                             date > new Date() || date < new Date("1900-01-01")
                           }
                           initialFocus
-                          className="p-3 pointer-events-auto text-white"
+                          className="p-3 pointer-events-auto text-purple-900"
                         />
                       </PopoverContent>
                     </Popover>
@@ -204,11 +204,11 @@ const KYCForm = () => {
                 name="country"
                 render={({ field }) => (
                   <FormItem>
-                    <FormLabel className="text-white font-medium">
+                    <FormLabel className="text-purple-900 font-medium">
                       Country <span className="text-coral">*</span>
                     </FormLabel>
                     <FormControl>
-                      <Input placeholder="United States" className="input-field text-white" {...field} />
+                      <Input placeholder="United States" className="bg-white border-purple-200 text-purple-900" {...field} />
                     </FormControl>
                     <FormMessage className="text-coral" />
                   </FormItem>
@@ -221,7 +221,7 @@ const KYCForm = () => {
               name="photo"
               render={({ field }) => (
                 <FormItem>
-                  <FormLabel className="text-white font-medium">
+                  <FormLabel className="text-purple-900 font-medium">
                     Passport Photo <span className="text-coral">*</span>
                   </FormLabel>
                   <FormControl>
@@ -238,7 +238,7 @@ const KYCForm = () => {
             <div className="flex flex-col sm:flex-row gap-4 justify-between items-center pt-4">
               <div>
                 {!userData.walletConnected && (
-                  <div className="text-sm text-gray-300">
+                  <div className="text-sm text-gray-600">
                     Connect wallet to enhance security (optional)
                   </div>
                 )}
