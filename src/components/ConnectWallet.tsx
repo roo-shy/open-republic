@@ -1,8 +1,7 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
-import { Button } from "@/components/ui/button";
 import { UserContext } from "@/App";
 import { useContext } from "react";
 
@@ -12,6 +11,12 @@ interface ConnectWalletProps {
   variant?: "default" | "secondary";
 }
 
+declare global {
+  interface Window {
+    ethereum?: any;
+  }
+}
+
 const ConnectWallet = ({ 
   buttonText = "Connect Wallet", 
   className = "",
@@ -19,24 +24,52 @@ const ConnectWallet = ({
 }: ConnectWalletProps) => {
   const [isDialogOpen, setIsDialogOpen] = useState(false);
   const { userData, setUserData } = useContext(UserContext);
+  const [hasMetaMask, setHasMetaMask] = useState(false);
 
-  const handleConnectWallet = () => {
-    // Simulate wallet connection
-    setTimeout(() => {
-      const walletAddress = "0x" + Math.random().toString(16).slice(2, 10).toUpperCase() + "..." + Math.random().toString(16).slice(2, 6).toUpperCase();
-      
-      toast.success("Wallet connected successfully", {
-        description: `Connected to ${walletAddress}`
+  useEffect(() => {
+    // Check if MetaMask is installed
+    if (window.ethereum) {
+      setHasMetaMask(true);
+    }
+  }, []);
+
+  const handleConnectWallet = async () => {
+    if (!window.ethereum) {
+      toast.error("MetaMask not detected", {
+        description: "Please install MetaMask extension first"
+      });
+      return;
+    }
+
+    try {
+      // This will trigger the MetaMask popup
+      const accounts = await window.ethereum.request({ 
+        method: 'eth_requestAccounts' 
       });
       
-      setUserData(prev => ({
-        ...prev,
-        walletConnected: true,
-        did: prev.did || generateRandomDID()
-      }));
-      
-      setIsDialogOpen(false);
-    }, 1500);
+      if (accounts.length > 0) {
+        const walletAddress = accounts[0];
+        const displayAddress = `${walletAddress.slice(0, 6)}...${walletAddress.slice(-4)}`;
+        
+        toast.success("Wallet connected successfully", {
+          description: `Connected to ${displayAddress}`
+        });
+        
+        setUserData(prev => ({
+          ...prev,
+          walletConnected: true,
+          did: prev.did || generateRandomDID(),
+          walletAddress
+        }));
+        
+        setIsDialogOpen(false);
+      }
+    } catch (error) {
+      console.error("Error connecting to MetaMask", error);
+      toast.error("Failed to connect wallet", {
+        description: "Please try again or refresh the page"
+      });
+    }
   };
 
   const generateRandomDID = () => {
@@ -77,6 +110,23 @@ const ConnectWallet = ({
               </svg>
               Sign-In with Ethereum
             </button>
+            
+            {!hasMetaMask && (
+              <div className="text-sm text-purple-800 bg-purple-50 p-3 rounded-lg">
+                <p className="font-medium">MetaMask not detected</p>
+                <p className="mt-1">
+                  To connect your wallet, please install the{" "}
+                  <a 
+                    href="https://metamask.io/download/" 
+                    target="_blank" 
+                    rel="noopener noreferrer"
+                    className="text-purple-600 underline hover:text-purple-800"
+                  >
+                    MetaMask extension
+                  </a>
+                </p>
+              </div>
+            )}
             
             <button
               onClick={() => setIsDialogOpen(false)} 
