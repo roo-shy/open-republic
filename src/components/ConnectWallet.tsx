@@ -20,6 +20,8 @@ declare global {
   }
 }
 
+const MASCA_SNAP_ID = "npm:@blockchain-lab-um/masca";
+
 const ConnectWallet = ({
   buttonText = "Connect Wallet",
   className = "",
@@ -76,11 +78,55 @@ const ConnectWallet = ({
     }
   };
 
-  const handleInstallSnap = () => {
-    window.open("https://masca.io/app", "_blank");
-    toast.success("Redirecting to Masca.io", {
-      description: "Follow the instructions to install Snap"
-    });
+  const handleInstallSnap = async () => {
+    if (!window.ethereum) {
+      toast.error("MetaMask not detected", {
+        description: "Please install MetaMask extension first"
+      });
+      return;
+    }
+
+    try {
+      // Check if the wallet is connected first
+      const accounts = await window.ethereum.request({
+        method: 'eth_accounts'
+      });
+
+      if (accounts.length === 0) {
+        // Connect wallet first if not connected
+        await window.ethereum.request({
+          method: 'eth_requestAccounts'
+        });
+      }
+
+      // Install the Masca snap
+      await window.ethereum.request({
+        method: 'wallet_requestSnaps',
+        params: {
+          [MASCA_SNAP_ID]: {}
+        }
+      });
+
+      toast.success("Masca Snap installed successfully", {
+        description: "You can now use Masca features"
+      });
+
+      // Update user data to indicate wallet is connected
+      const walletAddress = accounts[0] || (await window.ethereum.request({ method: 'eth_accounts' }))[0];
+      setUserData(prev => ({
+        ...prev,
+        walletConnected: true,
+        did: prev.did || generateRandomDID(),
+        walletAddress
+      }));
+
+      setIsDialogOpen(false);
+    } catch (error) {
+      console.error("Error installing Masca snap", error);
+      toast.error("Failed to install Masca Snap", {
+        description: "Please try again or check if your MetaMask is up to date"
+      });
+    }
   };
 
   const handleDisconnectWallet = () => {
