@@ -1,4 +1,3 @@
-
 import { useState, useEffect } from "react";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog";
@@ -211,19 +210,23 @@ const ConnectWallet = ({
               >
                 Cancel
               </button>
-
-              {userData.walletConnected && (
-                <button
-                  onClick={handleDisconnectWallet}
-                  className="btn-secondary w-full flex items-center justify-center gap-2 max-w-xs"
-                >
-                  Disconnect Wallet
-                </button>
-              )}
             </div>
           </DialogContent>
         </Dialog>
       </>
+    );
+  }
+  
+  // If wallet is connected and it's a nav button, show disconnect button
+  if (isNavButton && userData.walletConnected) {
+    return (
+      <Button
+        onClick={handleDisconnectWallet}
+        variant="ghost"
+        className="text-purple-400 hover:bg-purple-500/10 hover:text-purple-500"
+      >
+        Disconnect
+      </Button>
     );
   }
 
@@ -231,10 +234,10 @@ const ConnectWallet = ({
   return (
     <>
       <button
-        onClick={() => setIsDialogOpen(true)}
+        onClick={userData.walletConnected ? handleDisconnectWallet : () => setIsDialogOpen(true)}
         className={`${variant === "default" ? "btn-primary" : "btn-secondary"} ${className}`}
       >
-        {buttonText}
+        {userData.walletConnected ? "Disconnect Wallet" : buttonText}
       </button>
 
       <Dialog open={isDialogOpen} onOpenChange={setIsDialogOpen}>
@@ -292,15 +295,6 @@ const ConnectWallet = ({
             >
               Cancel
             </button>
-
-            {userData.walletConnected && (
-              <button
-                onClick={handleDisconnectWallet}
-                className="btn-secondary w-full flex items-center justify-center gap-2 max-w-xs"
-              >
-                Disconnect Wallet
-              </button>
-            )}
           </div>
         </DialogContent>
       </Dialog>
