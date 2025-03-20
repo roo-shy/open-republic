@@ -4,19 +4,16 @@ import { useNavigate } from "react-router-dom";
 import { z } from "zod";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
-import { format } from "date-fns";
 import { toast } from "sonner";
 import { UserContext } from "@/App";
 import { motion } from "framer-motion";
-import { CalendarIcon, ArrowLeft } from "lucide-react";
-import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
-import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
-import { Calendar } from "@/components/ui/calendar";
-import { cn } from "@/lib/utils";
-import ImageUpload from "@/components/ImageUpload";
-import ConnectWallet from "@/components/ConnectWallet";
+import { ArrowLeft } from "lucide-react";
+import { Form } from "@/components/ui/form";
+import FormSection from "@/components/form/FormSection";
+import PersonalInfoSection from "@/components/form/PersonalInfoSection";
+import PhotoUploadSection from "@/components/form/PhotoUploadSection";
+import FormActions from "@/components/form/FormActions";
+import { format } from "date-fns";
 
 const formSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
@@ -99,7 +96,9 @@ const KYCForm = () => {
           </button>
         </div>
         
-        <div className="mb-8">
+        <FormSection
+          delay={0.1}
+        >
           <motion.h1 
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
@@ -117,150 +116,19 @@ const KYCForm = () => {
           >
             Fill out the form below and connect your wallet to create your digital passport.
           </motion.p>
-        </div>
+        </FormSection>
         
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              <FormField
-                control={form.control}
-                name="fullName"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-peach-900 font-medium">
-                      Full Name <span className="text-peach-500">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input placeholder="John Doe" className="bg-white border-peach-200 text-peach-900" {...field} />
-                    </FormControl>
-                    <FormMessage className="text-peach-500" />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="email"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-peach-900 font-medium">
-                      Email Address <span className="text-peach-500">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input placeholder="you@example.com" className="bg-white border-peach-200 text-peach-900" {...field} />
-                    </FormControl>
-                    <FormMessage className="text-peach-500" />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="dob"
-                render={({ field }) => (
-                  <FormItem className="flex flex-col">
-                    <FormLabel className="text-peach-900 font-medium">
-                      Date of Birth <span className="text-peach-500">*</span>
-                    </FormLabel>
-                    <Popover>
-                      <PopoverTrigger asChild>
-                        <FormControl>
-                          <Button
-                            variant={"outline"}
-                            className={cn(
-                              "bg-white border-peach-200 pl-3 text-left font-normal flex justify-between text-peach-900",
-                              !field.value && "text-gray-400"
-                            )}
-                          >
-                            {field.value ? (
-                              format(field.value, "PPP")
-                            ) : (
-                              <span>dd/mm/yyyy</span>
-                            )}
-                            <CalendarIcon className="h-4 w-4 opacity-50" />
-                          </Button>
-                        </FormControl>
-                      </PopoverTrigger>
-                      <PopoverContent className="w-auto p-0 bg-white border border-peach-100" align="start">
-                        <Calendar
-                          mode="single"
-                          selected={field.value}
-                          onSelect={field.onChange}
-                          disabled={(date) =>
-                            date > new Date() || date < new Date("1900-01-01")
-                          }
-                          initialFocus
-                          className="p-3 pointer-events-auto text-peach-900"
-                        />
-                      </PopoverContent>
-                    </Popover>
-                    <FormMessage className="text-peach-500" />
-                  </FormItem>
-                )}
-              />
-              
-              <FormField
-                control={form.control}
-                name="country"
-                render={({ field }) => (
-                  <FormItem>
-                    <FormLabel className="text-peach-900 font-medium">
-                      Country <span className="text-peach-500">*</span>
-                    </FormLabel>
-                    <FormControl>
-                      <Input placeholder="United States" className="bg-white border-peach-200 text-peach-900" {...field} />
-                    </FormControl>
-                    <FormMessage className="text-peach-500" />
-                  </FormItem>
-                )}
-              />
-            </div>
+            <FormSection title="Personal Information">
+              <PersonalInfoSection />
+            </FormSection>
             
-            <FormField
-              control={form.control}
-              name="photo"
-              render={({ field }) => (
-                <FormItem>
-                  <FormLabel className="text-peach-900 font-medium">
-                    Passport Photo <span className="text-peach-500">*</span>
-                  </FormLabel>
-                  <FormControl>
-                    <ImageUpload 
-                      onImageUploaded={handleImageUploaded} 
-                      className="mt-2" 
-                    />
-                  </FormControl>
-                  <FormMessage className="text-peach-500" />
-                </FormItem>
-              )}
-            />
+            <FormSection title="Identity Verification">
+              <PhotoUploadSection onImageUploaded={handleImageUploaded} />
+            </FormSection>
             
-            <div className="flex flex-col sm:flex-row gap-4 justify-between items-center pt-4">
-              <div>
-                {!userData.walletConnected && (
-                  <div className="text-sm text-gray-600">
-                    Connect wallet to enhance security (optional)
-                  </div>
-                )}
-              </div>
-              
-              <div className="flex flex-col sm:flex-row gap-4">
-                {!userData.walletConnected && (
-                  <ConnectWallet 
-                    variant="secondary" 
-                    buttonText="Connect Wallet" 
-                  />
-                )}
-                
-                <Button 
-                  type="submit" 
-                  className="btn-primary min-w-32"
-                  variant="peach"
-                >
-                  Submit
-                </Button>
-              </div>
-            </div>
+            <FormActions />
           </form>
         </Form>
       </motion.div>
