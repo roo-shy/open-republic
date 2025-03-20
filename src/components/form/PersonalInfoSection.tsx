@@ -21,13 +21,13 @@ const PersonalInfoSection = () => {
         name="fullName"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-peach-900 font-medium">
-              Full Name <span className="text-peach-500">*</span>
+            <FormLabel className="text-gray-900 font-medium">
+              Full Name <span className="text-red-500">*</span>
             </FormLabel>
             <FormControl>
-              <Input placeholder="John Doe" className="bg-white border-peach-200 text-peach-900" {...field} />
+              <Input placeholder="John Doe" className="bg-white border-gray-200 text-gray-900" {...field} />
             </FormControl>
-            <FormMessage className="text-peach-500" />
+            <FormMessage className="text-red-500" />
           </FormItem>
         )}
       />
@@ -37,13 +37,13 @@ const PersonalInfoSection = () => {
         name="email"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-peach-900 font-medium">
-              Email Address <span className="text-peach-500">*</span>
+            <FormLabel className="text-gray-900 font-medium">
+              Email Address <span className="text-red-500">*</span>
             </FormLabel>
             <FormControl>
-              <Input placeholder="you@example.com" className="bg-white border-peach-200 text-peach-900" {...field} />
+              <Input placeholder="you@example.com" className="bg-white border-gray-200 text-gray-900" {...field} />
             </FormControl>
-            <FormMessage className="text-peach-500" />
+            <FormMessage className="text-red-500" />
           </FormItem>
         )}
       />
@@ -53,8 +53,8 @@ const PersonalInfoSection = () => {
         name="dob"
         render={({ field }) => (
           <FormItem className="flex flex-col">
-            <FormLabel className="text-peach-900 font-medium">
-              Date of Birth <span className="text-peach-500">*</span>
+            <FormLabel className="text-gray-900 font-medium">
+              Date of Birth <span className="text-red-500">*</span>
             </FormLabel>
             <Popover>
               <PopoverTrigger asChild>
@@ -62,7 +62,7 @@ const PersonalInfoSection = () => {
                   <Button
                     variant={"outline"}
                     className={cn(
-                      "bg-white border-peach-200 pl-3 text-left font-normal flex justify-between text-peach-900",
+                      "bg-white border-gray-200 pl-3 text-left font-normal flex justify-between text-gray-900",
                       !field.value && "text-gray-400"
                     )}
                   >
@@ -75,7 +75,7 @@ const PersonalInfoSection = () => {
                   </Button>
                 </FormControl>
               </PopoverTrigger>
-              <PopoverContent className="w-auto p-0 bg-white border border-peach-100" align="start">
+              <PopoverContent className="w-auto p-0 bg-white border border-gray-100" align="start">
                 <Calendar
                   mode="single"
                   selected={field.value}
@@ -84,11 +84,11 @@ const PersonalInfoSection = () => {
                     date > new Date() || date < new Date("1900-01-01")
                   }
                   initialFocus
-                  className="p-3 pointer-events-auto text-peach-900"
+                  className="p-3 pointer-events-auto text-gray-900"
                 />
               </PopoverContent>
             </Popover>
-            <FormMessage className="text-peach-500" />
+            <FormMessage className="text-red-500" />
           </FormItem>
         )}
       />
@@ -98,13 +98,13 @@ const PersonalInfoSection = () => {
         name="country"
         render={({ field }) => (
           <FormItem>
-            <FormLabel className="text-peach-900 font-medium">
-              Country <span className="text-peach-500">*</span>
+            <FormLabel className="text-gray-900 font-medium">
+              Country <span className="text-red-500">*</span>
             </FormLabel>
             <FormControl>
-              <Input placeholder="United States" className="bg-white border-peach-200 text-peach-900" {...field} />
+              <Input placeholder="United States" className="bg-white border-gray-200 text-gray-900" {...field} />
             </FormControl>
-            <FormMessage className="text-peach-500" />
+            <FormMessage className="text-red-500" />
           </FormItem>
         )}
       />

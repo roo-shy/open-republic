@@ -18,7 +18,7 @@ const FormSection = ({ title, description, children, delay = 0 }: FormSectionPro
       className="mb-8"
     >
       {title && (
-        <h2 className="text-xl font-semibold text-peach-900 mb-2">{title}</h2>
+        <h2 className="text-xl font-semibold text-gray-900 mb-2">{title}</h2>
       )}
       {description && (
         <p className="text-gray-600 mb-4">{description}</p>

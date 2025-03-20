@@ -84,12 +84,12 @@ const KYCForm = () => {
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.5 }}
-        className="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-card border border-peach-100"
+        className="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-card border border-gray-100"
       >
         <div className="mb-6">
           <button 
             onClick={() => navigate("/")}
-            className="text-peach-600 hover:text-peach-800 transition-colors inline-flex items-center gap-1 text-sm"
+            className="text-gray-600 hover:text-gray-800 transition-colors inline-flex items-center gap-1 text-sm"
           >
             <ArrowLeft size={16} />
             Back to home
@@ -103,7 +103,7 @@ const KYCForm = () => {
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
-            className="text-3xl font-bold text-peach-900"
+            className="text-3xl font-bold text-gray-900"
           >
             Apply for Global Passport
           </motion.h1>
