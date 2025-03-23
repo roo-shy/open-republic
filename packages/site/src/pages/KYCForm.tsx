@@ -15,6 +15,17 @@ import PhotoUploadSection from "@/components/form/PhotoUploadSection";
 import FormActions from "@/components/form/FormActions";
 import { format } from "date-fns";
 
+export type InvokeSnapParams = {
+  method: string;
+  params?: Record<string, unknown>;
+};
+
+interface Identity {
+  did: string;
+}
+
+const DEFAULT_SNAP_ID = "local:http://localhost:8080";
+
 const formSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
   email: z.string().email("Invalid email address"),
@@ -29,7 +40,7 @@ const KYCForm = () => {
   const navigate = useNavigate();
   const { userData, setUserData } = useContext(UserContext);
   const [photoUploaded, setPhotoUploaded] = useState<string>("");
-  
+
   const form = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
     defaultValues: {
@@ -49,11 +60,25 @@ const KYCForm = () => {
     return `did:ethr:0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
   };
 
+  const setIdentityInSnap = async (did: string) => {
+    const id: Identity = { did };
+    await window.ethereum.request({
+      method: 'wallet_invokeSnap',
+      params: {
+        snapId: DEFAULT_SNAP_ID,
+        request: {
+          method: "setIdentity",
+          params: id
+        },
+      },
+    });
+  };
+
   const onSubmit = async (values: z.infer<typeof formSchema>) => {
     try {
       // Simulate processing delay
       toast.loading("Creating your digital passport...");
-      
+
       setTimeout(() => {
         // Update user context with form data
         setUserData({
@@ -65,10 +90,13 @@ const KYCForm = () => {
           photo: values.photo,
           did: userData.walletConnected ? userData.did : generateRandomDID(),
         });
-        
+
+        console.log(`Writing ${userData.did} to Snap`);
+        setIdentityInSnap(userData.did);
+
         toast.dismiss();
         toast.success("Passport created successfully!");
-        
+
         // Navigate to passport page
         navigate("/passport");
       }, 2000);
@@ -87,7 +115,7 @@ const KYCForm = () => {
         className="max-w-3xl mx-auto bg-white rounded-2xl p-8 shadow-card border border-gray-100"
       >
         <div className="mb-6">
-          <button 
+          <button
             onClick={() => navigate("/")}
             className="text-gray-600 hover:text-gray-800 transition-colors inline-flex items-center gap-1 text-sm"
           >
@@ -95,11 +123,11 @@ const KYCForm = () => {
             Back to home
           </button>
         </div>
-        
+
         <FormSection
           delay={0.1}
         >
-          <motion.h1 
+          <motion.h1
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.1 }}
@@ -107,8 +135,8 @@ const KYCForm = () => {
           >
             Apply for Global Passport
           </motion.h1>
-          
-          <motion.p 
+
+          <motion.p
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
@@ -117,17 +145,17 @@ const KYCForm = () => {
             Fill out the form below and connect your wallet to create your digital passport.
           </motion.p>
         </FormSection>
-        
+
         <Form {...form}>
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-6">
             <FormSection title="Personal Information">
               <PersonalInfoSection />
             </FormSection>
-            
+
             <FormSection title="Identity Verification">
               <PhotoUploadSection onImageUploaded={handleImageUploaded} />
             </FormSection>
-            
+
             <FormActions />
           </form>
         </Form>

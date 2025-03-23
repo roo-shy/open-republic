@@ -19,7 +19,7 @@ declare global {
   }
 }
 
-const MASCA_SNAP_ID = "npm:@blockchain-lab-um/masca";
+const DEFAULT_SNAP_ID = "local:http://localhost:8080";
 
 const ConnectWallet = ({
   buttonText = "Connect Wallet",
@@ -98,16 +98,16 @@ const ConnectWallet = ({
         });
       }
 
-      // Install the Masca snap
+      // Install the snap
       await window.ethereum.request({
         method: 'wallet_requestSnaps',
         params: {
-          [MASCA_SNAP_ID]: {}
+          [DEFAULT_SNAP_ID]: {}
         }
       });
 
-      toast.success("Masca Snap installed successfully", {
-        description: "You can now use Masca features"
+      toast.success("Open Republic Snap installed successfully", {
+        description: "You can now use Open Republic features"
       });
 
       // Update user data to indicate wallet is connected
@@ -121,8 +121,8 @@ const ConnectWallet = ({
 
       setIsDialogOpen(false);
     } catch (error) {
-      console.error("Error installing Masca snap", error);
-      toast.error("Failed to install Masca Snap", {
+      console.error("Error installing Open Republic snap", error);
+      toast.error("Failed to install Open Republic Snap", {
         description: "Please try again or check if your MetaMask is up to date"
       });
     }
@@ -161,22 +161,6 @@ const ConnectWallet = ({
               <DialogTitle className="text-2xl font-semibold text-center mb-2">Sign in</DialogTitle>
             </DialogHeader>
             <div className="flex flex-col items-center gap-6 py-4">
-              <button
-                onClick={handleConnectWallet}
-                className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
-              >
-                <svg width="20" height="20" viewBox="0 0 784 784" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <path d="M392 784C608.3 784 784 608.3 784 392C784 175.7 608.3 0 392 0C175.7 0 0 175.7 0 392C0 608.3 175.7 784 392 784Z" fill="white" />
-                  <path d="M392 156.8L558.5 313.7L392 234.2L392 156.8Z" fill="white" fillOpacity="0.602" />
-                  <path d="M392 234.2L558.5 313.7L392 417.6L392 234.2Z" fill="white" />
-                  <path d="M225.5 313.7L392 156.8L392 234.2L225.5 313.7Z" fill="white" fillOpacity="0.602" />
-                  <path d="M225.5 313.7L392 234.2L392 417.6L225.5 313.7Z" fill="white" />
-                  <path d="M392 453.9L558.5 350L392 627.2L392 453.9Z" fill="white" />
-                  <path d="M392 627.2L392 453.9L225.5 350L392 627.2Z" fill="white" />
-                </svg>
-                Sign-In with Ethereum
-              </button>
-
               <button
                 onClick={handleInstallSnap}
                 className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs bg-purple-600 hover:bg-purple-700"
@@ -246,22 +230,6 @@ const ConnectWallet = ({
             <DialogTitle className="text-2xl font-semibold text-center mb-2">Sign in</DialogTitle>
           </DialogHeader>
           <div className="flex flex-col items-center gap-6 py-4">
-            <button
-              onClick={handleConnectWallet}
-              className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs"
-            >
-              <svg width="20" height="20" viewBox="0 0 784 784" fill="none" xmlns="http://www.w3.org/2000/svg">
-                <path d="M392 784C608.3 784 784 608.3 784 392C784 175.7 608.3 0 392 0C175.7 0 0 175.7 0 392C0 608.3 175.7 784 392 784Z" fill="white" />
-                <path d="M392 156.8L558.5 313.7L392 234.2L392 156.8Z" fill="white" fillOpacity="0.602" />
-                <path d="M392 234.2L558.5 313.7L392 417.6L392 234.2Z" fill="white" />
-                <path d="M225.5 313.7L392 156.8L392 234.2L225.5 313.7Z" fill="white" fillOpacity="0.602" />
-                <path d="M225.5 313.7L392 234.2L392 417.6L225.5 313.7Z" fill="white" />
-                <path d="M392 453.9L558.5 350L392 627.2L392 453.9Z" fill="white" />
-                <path d="M392 627.2L392 453.9L225.5 350L392 627.2Z" fill="white" />
-              </svg>
-              Sign-In with Ethereum
-            </button>
-
             <button
               onClick={handleInstallSnap}
               className="btn-primary w-full flex items-center justify-center gap-2 max-w-xs bg-purple-600 hover:bg-purple-700"
