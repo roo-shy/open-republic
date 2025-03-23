@@ -17,3 +17,9 @@ This project is built with:
 - Clone this repository
 - Install packages `npm i`
 - Run with `npm run dev`
+
+## How can I run this project?
+
+- Clone this repository
+- Install packages `yarn install`
+- Run with `yarn start`
