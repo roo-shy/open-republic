@@ -32,7 +32,6 @@ const ConnectWallet = ({
   const [hasMetaMask, setHasMetaMask] = useState(false);
 
   useEffect(() => {
-    // Check if MetaMask is installed
     if (window.ethereum) {
       setHasMetaMask(true);
     }
@@ -47,7 +46,6 @@ const ConnectWallet = ({
     }
 
     try {
-      // This will trigger the MetaMask popup
       const accounts = await window.ethereum.request({
         method: 'eth_requestAccounts'
       });
@@ -86,19 +84,16 @@ const ConnectWallet = ({
     }
 
     try {
-      // Check if the wallet is connected first
       const accounts = await window.ethereum.request({
         method: 'eth_accounts'
       });
 
       if (accounts.length === 0) {
-        // Connect wallet first if not connected
         await window.ethereum.request({
           method: 'eth_requestAccounts'
         });
       }
 
-      // Install the snap
       await window.ethereum.request({
         method: 'wallet_requestSnaps',
         params: {
@@ -110,7 +105,6 @@ const ConnectWallet = ({
         description: "You can now use Open Republic features"
       });
 
-      // Update user data to indicate wallet is connected
       const walletAddress = accounts[0] || (await window.ethereum.request({ method: 'eth_accounts' }))[0];
       setUserData(prev => ({
         ...prev,
@@ -142,7 +136,6 @@ const ConnectWallet = ({
     return `did:ethr:0x${Math.random().toString(16).slice(2, 10)}${Math.random().toString(16).slice(2, 10)}`;
   }
 
-  // If it's a nav button and wallet is not connected, show just the wallet icon button
   if (isNavButton && !userData.walletConnected) {
     return (
       <>
@@ -200,8 +193,7 @@ const ConnectWallet = ({
       </>
     );
   }
-  
-  // If wallet is connected and it's a nav button, show disconnect button
+
   if (isNavButton && userData.walletConnected) {
     return (
       <Button
@@ -214,7 +206,6 @@ const ConnectWallet = ({
     );
   }
 
-  // Regular button for form or other locations
   return (
     <>
       <button

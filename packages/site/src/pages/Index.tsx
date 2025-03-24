@@ -2,9 +2,12 @@
 import { useNavigate } from "react-router-dom";
 import ConnectWallet from "@/components/ConnectWallet";
 import { motion } from "framer-motion";
+import { useContext } from "react";
+import { UserContext } from "@/App";
 
 const Index = () => {
   const navigate = useNavigate();
+  const { userData } = useContext(UserContext);
 
   return (
     <div className="min-h-screen flex flex-col items-center justify-center bg-night-900 px-4 py-16">
@@ -35,7 +38,8 @@ const Index = () => {
           >
             <button 
               onClick={() => navigate("/kyc")}
-              className="btn-primary min-w-36 animate-pulse-slow"
+              className={`btn-primary min-w-36 ${userData.walletConnected ? 'animate-pulse-slow' : 'opacity-50 cursor-not-allowed'}`}
+              disabled={!userData.walletConnected}
             >
               Get Your Passport
             </button>
